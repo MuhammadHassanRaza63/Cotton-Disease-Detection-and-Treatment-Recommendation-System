@@ -1,0 +1,42 @@
+🌾 COTTONCARE PRO - QUICK START
+================================
+
+👉 YE KARE:
+
+1. ZIP FILE EXTRACT KAREIN
+   - Right-click → Extract All
+
+2. PYTHON 3.12 INSTALL KAREIN
+   - https://www.python.org/downloads/
+   - "Add to PATH" check karein
+
+3. POWERSHELL KHOLEN
+   - cotton_disease_project folder mein jao
+
+4. YE COMMANDS CHALA:
+   .\setup.bat          (pehle ye)
+   .\run_server.bat     (phir ye)
+
+5. BROWSER MEIN KHOLO:
+   http://localhost:8000/api/index/
+
+6. ENJOY!
+   - Image upload karein
+   - Urdu/English toggle karein
+   - Disease detect karein
+
+================================
+PROBLEMS?
+
+Port 8000 busy hai:
+  python manage.py runserver 8001
+  http://localhost:8001 use karein
+
+Python nahi mil raha:
+  python --version likhke check karein
+
+================================
+ADMIN PANEL: http://localhost:8000/admin/
+API: http://localhost:8000/api/
+
+Questions? Read FRIEND_SETUP_GUIDE.md

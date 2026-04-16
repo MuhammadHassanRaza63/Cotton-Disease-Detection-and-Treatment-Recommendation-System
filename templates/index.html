@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CottonCare Pro - AI Disease Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/saas.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>CottonCare <strong>Pro</strong></span>
+            </div>
+            <div class="nav-menu">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#detection" class="nav-link">Detect</a>
+                <a href="/admin/" class="nav-link">Admin</a>
+                <div class="language-toggle">
+                    <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+                    <button class="lang-btn" onclick="setLanguage('ur')">اردو</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 data-en="Detect Cotton Diseases with AI" data-ur="ای آئی کے ساتھ کپاس کی بیماریوں کا پتہ لگائیں">
+                    Detect Cotton Diseases with AI
+                </h1>
+                <p data-en="Powered by advanced machine learning for instant, accurate diagnosis and treatment recommendations" data-ur="فوری اور درست تشخیص اور علاج کی سفارشات کے لیے جدید مشین لرننگ سے چلایا جاتا ہے">
+                    Powered by advanced machine learning for instant, accurate diagnosis and treatment recommendations
+                </p>
+                <button class="btn btn-primary btn-lg" onclick="scrollToDetection()">
+                    <i class="fas fa-camera"></i>
+                    <span data-en="Start Detection" data-ur="شروع کریں">Start Detection</span>
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="leaf-animation">
+                    <i class="fas fa-leaf"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 data-en="Why Choose CottonCare Pro?" data-ur="CottonCare Pro کو کیوں چنیں؟">Why Choose CottonCare Pro?</h2>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 data-en="AI-Powered Detection" data-ur="ای آئی سے چلیت شناخت">AI-Powered Detection</h3>
+                    <p data-en="Advanced neural networks for 95%+ accuracy" data-ur="95% سے زیادہ درستگی کے لیے اعلیٰ نیورل نیٹ ورکس">Advanced neural networks for 95%+ accuracy</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3 data-en="Smart Recommendations" data-ur="سمارٹ سفارشات">Smart Recommendations</h3>
+                    <p data-en="Personalized treatment plans with pesticide guidance" data-ur="آفت ناشک رہنمائی کے ساتھ علاج کی منصوبہ">Personalized treatment plans with pesticide guidance</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 data-en="Mobile Ready" data-ur="موبائل کے لیے تیار">Mobile Ready</h3>
+                    <p data-en="Works seamlessly on all devices in the field" data-ur="میدان میں تمام ڈیوائسز پر بغیر رکاوٹ کام کرتا ہے">Works seamlessly on all devices in the field</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-en="Analytics & History" data-ur="تجزیات اور ہسٹری">Analytics & History</h3>
+                    <p data-en="Track detections and monitor disease patterns" data-ur="شناخت کو ٹریک کریں اور بیماری کے نمونے کی نگرانی کریں">Track detections and monitor disease patterns</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 data-en="Multi-Language" data-ur="متعدد زبانیں">Multi-Language</h3>
+                    <p data-en="Full support for English and Urdu" data-ur="انگریزی اور اردو کے لیے مکمل معاونت">Full support for English and Urdu</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 data-en="Secure & Private" data-ur="محفوظ اور نجی">Secure & Private</h3>
+                    <p data-en="Your data is encrypted and never shared" data-ur="آپ کا ڈیٹا منتقل کیا جاتا ہے اور کبھی شیئر نہیں کیا جاتا">Your data is encrypted and never shared</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detection Section -->
+    <section id="detection" class="detection-section">
+        <div class="container">
+            <h2 data-en="Upload & Detect" data-ur="اپ لوڈ اور شناخت">Upload & Detect</h2>
+            
+            <div class="detection-layout">
+                <!-- Upload Area -->
+                <div class="upload-container">
+                    <div class="upload-box" id="uploadBox">
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3 data-en="Drag image here or click to browse" data-ur="تصویر کو یہاں کھینچیں یا براؤز کرنے کے لیے کلک کریں">
+                            Drag image here or click to browse
+                        </h3>
+                        <p data-en="Supported: JPG, PNG, GIF (Max 10MB)" data-ur="سپورٹ شدہ: JPG، PNG، GIF (زیادہ سے زیادہ 10MB)">
+                            Supported: JPG, PNG, GIF (Max 10MB)
+                        </p>
+                    </div>
+                    
+                    <div id="imagePreview" class="image-preview" style="display: none;">
+                        <div class="preview-wrapper">
+                            <img id="previewImg" src="" alt="Preview">
+                            <button class="btn-remove" onclick="resetUpload()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Results Area -->
+                <div id="resultsArea" class="results-area" style="display: none;">
+                    <!-- Results will be shown here -->
+                </div>
+            </div>
+            
+            <div class="detection-actions">
+                <button class="btn btn-primary btn-lg" id="detectBtn" onclick="detectDisease()" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <span data-en="Analyze Image" data-ur="تصویر کو تجزیہ کریں">Analyze Image</span>
+                </button>
+            </div>
+            
+            <!-- Loading -->
+            <div id="loadingState" class="loading-state" style="display: none;">
+                <div class="spinner"></div>
+                <p data-en="Analyzing your image..." data-ur="آپ کی تصویر کو تجزیہ کیا جا رہا ہے...">
+                    Analyzing your image...
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 data-en="Ready to Protect Your Cotton Crop?" data-ur="اپنی کپاس کی فصل کو محفوظ رکھنے کے لیے تیار ہیں؟">
+                Ready to Protect Your Cotton Crop?
+            </h2>
+            <p data-en="Start detecting diseases today and increase your yield" data-ur="آج ہی بیماریوں کی شناخت شروع کریں اور اپنی پیداوار میں اضافہ کریں">
+                Start detecting diseases today and increase your yield
+            </p>
+            <button class="btn btn-light btn-lg" onclick="scrollToDetection()">
+                <i class="fas fa-arrow-right"></i>
+                <span data-en="Get Started Free" data-ur="مفت میں شروع کریں">Get Started Free</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 CottonCare Pro. All rights reserved. | Powered by AI & Machine Learning</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/saas.js"></script>
+    <script src="/static/js/detection.js"></script>
+</body>
+</html>
