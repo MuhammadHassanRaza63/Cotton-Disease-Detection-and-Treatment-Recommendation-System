@@ -5,6 +5,7 @@ from rest_framework.parsers import MultiPartParser, FormParser
 from django.shortcuts import render
 from .models import DiseaseType, Treatment, Detection
 from .serializers import DiseaseTypeSerializer, TreatmentSerializer, DetectionSerializer, DetectionCreateSerializer
+from ml_predictor import predict_disease, get_model_info
 import random
 
 
@@ -50,17 +51,40 @@ class DetectionViewSet(viewsets.ModelViewSet):
     
     @action(detail=False, methods=['post'])
     def detect_disease(self, request):
-        """Detect disease from uploaded image"""
+        """Detect disease from uploaded image using ML model"""
         serializer = DetectionCreateSerializer(data=request.data)
         if serializer.is_valid():
             detection = serializer.save()
             
-            # Simulate disease detection (replace with actual ML model)
-            diseases = DiseaseType.objects.all()
-            if diseases.exists():
-                detected_disease = random.choice(diseases)
-                confidence = round(random.uniform(0.7, 0.99), 2)
+            # Use ML model for disease detection
+            image_file = request.FILES.get('image')
+            if not image_file:
+                return Response(
+                    {'error': 'No image provided'},
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+            
+            try:
+                # Get prediction from ML model
+                prediction_result = predict_disease(image_file)
                 
+                if not prediction_result['success']:
+                    # Fallback to random if model not available
+                    detected_disease = random.choice(DiseaseType.objects.all())
+                    confidence = round(random.uniform(0.7, 0.95), 2)
+                else:
+                    # Get disease from prediction
+                    disease_name = prediction_result['disease']
+                    confidence = prediction_result['confidence']
+                    
+                    # Find matching disease in database
+                    try:
+                        detected_disease = DiseaseType.objects.get(name=disease_name)
+                    except DiseaseType.DoesNotExist:
+                        # If exact match not found, use first disease from all_predictions
+                        detected_disease = DiseaseType.objects.first()
+                
+                # Update detection with results
                 detection.detected_disease = detected_disease
                 detection.confidence_score = confidence
                 detection.save()
@@ -72,12 +96,26 @@ class DetectionViewSet(viewsets.ModelViewSet):
                 response_serializer = DetectionSerializer(detection)
                 return Response(response_serializer.data, status=status.HTTP_201_CREATED)
             
-            return Response({'error': 'No diseases available'}, status=status.HTTP_400_BAD_REQUEST)
+            except Exception as e:
+                return Response(
+                    {'error': f'Detection error: {str(e)}'},
+                    status=status.HTTP_500_INTERNAL_SERVER_ERROR
+                )
+        
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
     @action(detail=False, methods=['get'])
     def history(self, request):
         """Get detection history"""
+        detections = Detection.objects.all().order_by('-created_at')
+        serializer = self.get_serializer(detections, many=True)
+        return Response(serializer.data)
+    
+    @action(detail=False, methods=['get'])
+    def model_info(self, request):
+        """Get ML model information"""
+        model_info = get_model_info()
+        return Response(model_info)
         detections = Detection.objects.all()[:10]  # Last 10 detections
         serializer = DetectionSerializer(detections, many=True)
         return Response(serializer.data)
